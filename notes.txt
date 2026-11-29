@@ -47,4 +47,7 @@
 Reduce number of chapters in thesis, user manual after bibliography, not as a chapter.
 Software Design chapter can contain UML, research and results, show that thing work.
 
+
+BLANK TEMPLATE HAS 6044 characters, need 15 * 1800 more
+
 		

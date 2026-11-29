@@ -155,5 +155,12 @@
 
 </details>
 
+<details>
+<summary><b>Nov 23 - Nov 29:</b></summary>
+
+*  **Results of the week:** Started writing the theoretical background section of the thesis, renamed, removed or merged chapters for a cleaner overall structure. The theoretical background section will include information about L-systems, shape grammars, split grammars and CGA Shape in sufficient depth to support the methodology chapter.
+
+</details>
+
 ---
 

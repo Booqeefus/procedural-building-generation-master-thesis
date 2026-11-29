@@ -1,3 +1,7 @@
 - implement backwards step
 - implement mid-step edits
 - implement recipe saving / editing
+	- RecipeBuilder class
+	- accompanying UI
+
+- implement replacement of terminal scopes with 3d assets
