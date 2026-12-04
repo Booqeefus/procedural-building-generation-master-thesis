@@ -17,8 +17,8 @@ public class SplitRule : GrammarRule
             newScopes.Add(parentScope);
             return newScopes;
         }
-        
-        float parentSizeOnAxis = GetAxisSize(parentScope.size, splitAxis);
+
+        float parentSizeOnAxis = Mathf.Max(0f, GetAxisSize(parentScope.size, splitAxis));
         float fixedTotal = 0f;
         float relativeWeightSum = 0f;
 
@@ -30,16 +30,19 @@ public class SplitRule : GrammarRule
                 fixedTotal += split.size;
         }
 
-        
         float remainingSpace = Mathf.Max(0f, parentSizeOnAxis - fixedTotal);
+        float remainingCapacity = parentSizeOnAxis;
         float cursor = -parentSizeOnAxis / 2f; // Start at the parent-local negative edge (bottom/left/front)
 
         int splitCounter = 0;
         foreach (var split in splits)
         {
-            float sizeOnAxis = split.isRelative
+            float desiredSize = split.isRelative
                 ? (split.size / (relativeWeightSum > 0f ? relativeWeightSum : 1f)) * remainingSpace
                 : split.size;
+
+            float sizeOnAxis = Mathf.Clamp(desiredSize, 0f, remainingCapacity);
+            remainingCapacity -= sizeOnAxis;
 
             Vector3 newSize = parentScope.size;
             SetAxisSize(ref newSize, splitAxis, sizeOnAxis);
@@ -59,7 +62,7 @@ public class SplitRule : GrammarRule
     }
 
     private float GetAxisSize(Vector3 v, Axis a) => a == Axis.X ? v.x : a == Axis.Y ? v.y : v.z;
-    
+
     private void SetAxisSize(ref Vector3 v, Axis a, float val)
     {
         if (a == Axis.X) v.x = val;
