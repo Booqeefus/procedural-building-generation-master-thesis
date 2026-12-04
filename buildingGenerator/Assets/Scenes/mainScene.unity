@@ -168,9 +168,9 @@ MonoBehaviour:
       e32: 0
       e33: 1
     size: {x: 1, y: 1, z: 1}
-    tag: default
+    tag: root
     debugColor: {r: 1, g: 1, b: 1, a: 1}
-  recipe: {fileID: 11400000, guid: 9c10332af20eee644a0f90daf7f6e27f, type: 2}
+  recipe: {fileID: 11400000, guid: 06df43d52d0b53949bacd5a11cdf2de0, type: 2}
   recipeStep: 0
   recipeLength: 0
 --- !u!4 &205020780

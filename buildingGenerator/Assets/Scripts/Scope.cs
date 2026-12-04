@@ -78,7 +78,7 @@ public struct Scope
             return new Scope(
                 Matrix4x4.identity,
                 Vector3.one,
-                "default",
+                "root",
                 Color.white
             );
         }

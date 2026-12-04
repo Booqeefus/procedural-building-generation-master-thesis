@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6555e49dfbb9f4981da8ef2a35cf1c, type: 3}
+  m_Name: Refactor Test Recipe
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  rules:
+  - {fileID: 11400000, guid: 4affd4b6799209f4ba4ecffd5e2e75e2, type: 2}
+  - {fileID: 11400000, guid: a055276833c46ab4daced7866a5e0f38, type: 2}
+  - {fileID: 11400000, guid: 8bbc1cd4cfc314543a7770d271a7bdec, type: 2}
+  - {fileID: 11400000, guid: d686ca737190e6642aabaa5001eb79cc, type: 2}
+  - {fileID: 11400000, guid: 35fb6c0ce7d203442bd87255acf5c163, type: 2}
+  - {fileID: 11400000, guid: dfe569d57a717e24fbdb1da1d6cec6cd, type: 2}

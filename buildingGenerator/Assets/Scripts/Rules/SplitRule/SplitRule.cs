@@ -11,7 +11,12 @@ public class SplitRule : GrammarRule
     public override List<Scope> ApplyRule(Scope parentScope)
     {
         List<Scope> newScopes = new List<Scope>();
-
+        if (splits == null || splits.Count == 0)
+        {
+            Debug.LogWarning("SplitRule: No splits defined. Returning the original scope.");
+            newScopes.Add(parentScope);
+            return newScopes;
+        }
         
         float parentSizeOnAxis = GetAxisSize(parentScope.size, splitAxis);
         float fixedTotal = 0f;
@@ -29,7 +34,7 @@ public class SplitRule : GrammarRule
         float remainingSpace = Mathf.Max(0f, parentSizeOnAxis - fixedTotal);
         float cursor = -parentSizeOnAxis / 2f; // Start at the parent-local negative edge (bottom/left/front)
 
-        
+        int splitCounter = 0;
         foreach (var split in splits)
         {
             float sizeOnAxis = split.isRelative
@@ -43,7 +48,8 @@ public class SplitRule : GrammarRule
             SetAxisSize(ref localOffset, splitAxis, cursor + sizeOnAxis / 2f); // Center the child scope in the parent space
 
             Matrix4x4 childMatrix = parentScope.matrix * Matrix4x4.Translate(localOffset);
-            Scope newScope = new Scope(childMatrix, newSize, split.tag, split.debugColor);
+            string newTag = string.IsNullOrEmpty(split.tag) ? parentScope.tag + "_split_" + ++splitCounter : split.tag;
+            Scope newScope = new Scope(childMatrix, newSize, newTag, split.debugColor);
             newScopes.Add(newScope);
 
             cursor += sizeOnAxis; // Move the cursor along the parent-local axis
