@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam ActivityBorderColor #222222
+skinparam ActivityBackgroundColor #F8F8F8
+skinparam ArrowColor #222222
+skinparam DiamondBackgroundColor #EFEFEF
+skinparam DiamondBorderColor #222222
+
+start
+:Initialize Root Scope, Recipe R,\nCursor i = 0, and Terminal-to-Asset Map;
+
+repeat
+  :Wait for User Action;
+
+  switch (Action Type?)
+  case ( Step Forward )
+    :Apply Rule R[i] to Matching Scopes;
+    :Advance Cursor (i <- i + 1);
+  case ( Insert Rule )
+    :Insert New Rule Immediately\nAfter Last Executed Rule;
+  case ( Modify / Delete )
+    :Update or Remove Rule in R;
+    if (Edit Before Cursor?) then (yes)
+      :Re-evaluate / Roll Back to Cursor i;
+    else (no)
+      :Keep Current Scope State;
+    endif
+  endswitch
+
+  :Refresh Active Scopes & Viewport;
+
+repeat while (Continue Derivation?) is (Yes)
+-> No (Finish);
+
+:Run Terminal-to-Asset Mapping\n(Replace Terminal Scopes with Assets);
+:Output Final Scene;
+stop
+@enduml
