@@ -170,7 +170,7 @@ MonoBehaviour:
     size: {x: 1, y: 1, z: 1}
     tag: root
     debugColor: {r: 1, g: 1, b: 1, a: 1}
-  recipe: {fileID: 11400000, guid: 06df43d52d0b53949bacd5a11cdf2de0, type: 2}
+  recipe: {fileID: 11400000, guid: 67eaecfe6b6882d4bac639733c247418, type: 2}
   recipeStep: 0
   recipeLength: 0
 --- !u!4 &205020780
