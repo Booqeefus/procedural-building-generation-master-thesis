@@ -162,5 +162,21 @@
 
 </details>
 
+
+<details>
+<summary><b>Nov 30 - Dec 6:</b></summary>
+
+*  **Results of the week:** Wrote out about 10 pages overall. This includes the remainder of the theoretical background chapter as well as the start of the methodology and research chapter.  
+
+</details>
+
+
+<details>
+<summary><b>Dec 7 - Dec 13:</b></summary>
+
+*  **Results of the week:** Finished writing to the 15 page milestone. While writing the methodology I noticed several inconsistencies within the code, such as an extrude rule creating multiple successor scopes. Additionally all rules that took a redundant list (since it usually contained only one item) as their input have been reworked. Also created presentation for deadline.
+
+</details>
+
 ---
 
